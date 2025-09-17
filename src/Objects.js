@@ -8,6 +8,16 @@
   Объект после манипуляций следует вернуть в качестве результата работы функции.
 */
 export function personUpdate(data) {
+    if (data.gender === 'female') {
+        if ('age' in data) {
+            delete data.age;
+        }
+    } else if (data.gender === 'male') {
+        if (!('income' in data)) {
+            data.income = 100000;
+        }
+    }
+    return data;
 }
 
 /*
@@ -15,6 +25,22 @@ export function personUpdate(data) {
   Верните список названий этих полей в алфавитном порядке в виде массива строк.
 */
 export function objectFieldsList(obj1, obj2, obj3) {
+    let arr1 = Object.keys(obj1);
+    let arr2 = Object.keys(obj2);
+    let arr3 = Object.keys(obj3);
+
+    let arr = arr1.concat(arr2).concat(arr3);
+
+    let uniqueKeys = [];
+    for (let i = 0; i < arr.length; i++) {
+        if (uniqueKeys.indexOf(arr[i]) === -1) {
+            uniqueKeys.push(arr[i]);
+        }
+    }
+
+    uniqueKeys.sort();
+
+    return uniqueKeys;
 }
 
 /*
@@ -23,4 +49,11 @@ export function objectFieldsList(obj1, obj2, obj3) {
   Количество клонов - count.
 */
 export function objectClone(obj, count) {
+    let clones = [];
+    for (let i = 0; i < count; i++) {
+        let clone = JSON.parse(JSON.stringify(obj));
+        clone.id = i;
+        clones.push(clone);
+    }
+    return clones;
 }
